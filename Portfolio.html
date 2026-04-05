@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IDYLLIC's Portfolio</title>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: url('/home/noxulx/Downloads/Photos/Background.jpeg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 2rem;
+}
+
+    a:hover {
+      text-decoration: underline;
+    }
+    /* Container */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    }
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #004080;
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 3rem;
+      margin-bottom: 0.25rem;
+    }
+    header p {
+      font-size: 1.3rem;
+      font-weight: 300;
+    }
+    /* Portfolio */
+    section#portfolio {
+      margin-top: 2rem;
+    }
+    section#portfolio h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #004080;
+    }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+    /* Flip card container */
+    .flip-card {
+      background-color: transparent;
+      width: 100%;
+      height: 320px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      background: white;
+    }
+    .flip-card:focus .flip-card-inner,
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    /* Front and back sides */
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    /* Front side */
+    .flip-card-front {
+      background: #004080;
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .flip-card-front p {
+      font-weight: 400;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      color: #cce0ff;
+    }
+    /* Back side */
+    .flip-card-back {
+      background-color: #fff;
+      color: black;
+      transform: rotateY(180deg);
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .flip-card-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    /* CV Section */
+    section#cv, section#current-projects {
+      margin: 3rem 0 2rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      color: #333;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    section#cv h2, section#current-projects h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #004080;
+      font-weight: 700;
+      font-size: 2rem;
+    }
+    section#cv p {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    section#cv a button {
+      display: block;
+      margin: 0 auto;
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    section#cv a button:hover {
+      background: #002d5c;
+    }
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .project-item h3 {
+      margin-bottom: 0.5rem;
+      color: #004080;
+    }
+    .project-item p {
+      font-size: 1rem;
+      color: #555;
+    }
+    /* Contact */
+    section#contact {
+      margin: 3rem 0 2rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #333;
+    }
+    section#contact h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #004080;
+      font-weight: 700;
+      font-size: 2rem;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: #004080;
+      outline: none;
+    }
+    textarea {
+      min-height: 120px;
+    }
+    button {
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 0.85rem;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #002d5c;
+    }
+    /* Footer */
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: #ccc;
+      margin: 0 0.5rem;
+      font-weight: 600;
+    }
+    footer a:hover {
+      color: #fff;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .flip-card {
+        height: 280px;
+      }
+      section#contact, section#cv, section#current-projects {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#current-projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>NJOROGE</h1>
+      <p>IT Student | Web Developer | Cybersecurity Enthusiast</p>
+    </header>
+    <!-- About Section -->
+<section id="about" style="margin-bottom: 3rem; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+  <h2 style="text-align: center; font-size: 2rem; margin-bottom: 1rem; color: var(--primary-color);">About Me</h2>
+  <p style="font-size: 1.1rem; line-height: 1.8; color: #444; max-width: 900px; margin: 0 auto; text-align: center;">
+    Hello! I'm <strong>Njoroge Gichuhi</strong>, a third-year Information Technology student at Murang’a University of Technology. I'm passionate about web development, UI/UX design, and cybersecurity. I enjoy creating responsive websites, building meaningful user experiences, and raising awareness on safe digital practices. 
+    <br /><br />
+    My goal is to continuously learn and apply technology to solve real-world problems. Whether it's designing a website, automating a process with Python, or setting up a secure network, I'm always excited to take on new challenges.
+  </p>
+</section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" aria-label="Portfolio projects">
+      <h2>Portfolio & Skills</h2>
+      <div class="projects">
+        <div class="flip-card" tabindex="0" aria-label="Website Design skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              Website Design
+              <p>Modern and responsive websites built with HTML, CSS, and JavaScript.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/Website.jpeg" alt="Website Design project image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="Graphic Design skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              Graphic Design
+              <p>Creative graphic design projects including logos, posters, and branding.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/Logo.jpeg" alt="Graphic Design project image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="UI/UX Design skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              UI/UX Design
+              <p>User-centered design mockups and prototypes for web and mobile apps.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/UI.jpeg" alt="UI/UX Design project image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="WordPress Development skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              WordPress Development
+              <p>Custom WordPress themes and plugins development for dynamic websites.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/WordPress.jpeg" alt="WordPress Development project image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="Cybersecurity Basics skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              Cybersecurity Basics
+              <p>Fundamental cybersecurity projects and awareness initiatives.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/5.jpeg" alt="Cybersecurity Basics project image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="Data Entry skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              Data Entry
+              <p>Accurate and efficient data entry skills for various applications.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/Data Entry.jpeg" alt="Data Entry related image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="Python Programming skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              Python Programming
+              <p>Developing scripts and applications using Python language.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/Python.jpeg" alt="Python Programming related image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="JavaScript Programming skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              JavaScript Programming
+              <p>Interactive web applications and front-end scripting.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/Java.jpeg" alt="JavaScript Programming related image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0" aria-label="Networking skill card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              Networking
+              <p>Understanding and managing computer networks and protocols.</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="/home/noxulx/Downloads/Photos/Networking.jpeg" alt="Networking related image" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV Section -->
+    <section id="cv" aria-label="Curriculum Vitae">
+      <h2>My CV</h2>
+      <p>You can download or view my CV to learn more about my education and experience.</p>
+      <a href="files/Njoroge_CV.pdf" target="_blank" rel="noopener" download>
+        <button type="button">Download/View CV</button>
+      </a>
+    </section>
+
+    <!-- Current Projects Section -->
+    <section id="current-projects" aria-label="Current Projects">
+      <h2>Current Projects</h2>
+      <div class="projects-list">
+        <article class="project-item">
+          <h3>Project Mobile App Development</h3>
+          <p>Developing a responsive mobile application for local businesses to manage inventory efficiently.</p>
+        </article>
+        <article class="project-item">
+          <h3>Cybersecurity Awareness Campaign</h3>
+          <p>Creating educational materials and workshops to promote cybersecurity best practices among students.</p>
+        </article>
+        <article class="project-item">
+          <h3>WordPress E-commerce Theme</h3>
+          <p>Designing and developing a custom WordPress theme tailored for small online stores.</p>
+        </article>
+        <!-- Viewable Projects Section -->
+<section id="view-projects">
+  <h2 style="text-align: center; color: #004080; font-size: 2rem; margin-bottom: 1.5rem;">View My Projects</h2>
+  <div class="projects-list" style="display: flex; flex-direction: column; gap: 2rem; max-width: 900px; margin: 0 auto;">
+    
+    <article class="project-item">
+      <h3 style="color: #004080;">Personal Portfolio Website</h3>
+      <p>A responsive HTML/CSS portfolio to showcase my skills and projects.</p>
+      <p>
+        <a href="https://github.com/yourusername/portfolio" target="_blank">View on GitHub |
+        <a href="https://yourportfolio.live" target="_blank">Coming Soon</a>
+      </p>
+    </article>
+
+    <article class="project-item">
+      <h3 style="color: #004080;">Mobile App Development</h3>
+      <p>Flutter-based inventory management app for small businesses.</p>
+      <p>
+        <a href="https://github.com/yourusername/inventory-app" target="_blank">Github Repo |</a> 
+        <a href="#" target="_blank">Live Preview (Coming Soon)</a>
+      </p>
+    </article>
+
+    <article class="project-item">
+      <h3 style="color: #004080;">Cybersecurity Awareness Campaign</h3>
+      <p>Workshop and material distribution for university students on online safety.</p>
+      <p>
+        <a href="https://github.com/noxulx/cyber-awareness" target="_blank">Github Repo | Coming Soon</a>
+      </p>
+    </article>
+
+  </div>
+</section>
+
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form action="mailto:njorogee402@gmail.com" method="POST" enctype="text/plain" onsubmit="return validateForm()">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="Name" required placeholder="Your full name" />
+        <label for="email">Email</label>
+        <input type="email" id="email" name="Email" required placeholder="your@email.com" />
+        <label for="message">Message</label>
+        <textarea id="message" name="Message" required placeholder="Write your message here..."></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Njoroge | <a href="mailto:njorogee402@gmail.com">njorogee402@gmail.com</a></p>
+    <p>
+      <a href="#" aria-label="Facebook placeholder">Facebook</a> |
+      <a href="#" aria-label="Twitter placeholder">Twitter</a> |
+      <a href="#" aria-label="LinkedIn placeholder">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script>
+    // Simple form validation
+    function validateForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill in all fields.');
+        return false;
+      }
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+      alert('Thank you for your message! The form will open your email client.');
+      return true;
+    }
+  </script>
+</body>
+</html>
